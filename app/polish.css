@@ -1,0 +1,856 @@
+@media screen {
+  .shell {
+    --muted: #506584;
+    --edge: color-mix(in srgb, var(--blue) 22%, var(--line));
+    --dim: color-mix(in srgb, var(--paper) 48%, var(--bg));
+    line-height: 1.68;
+    word-break: normal;
+  }
+  .shell.dark {
+    --muted: #bccbe2;
+    --bg: #0e172b;
+    --paper: #182640;
+  }
+  .dark .mode {
+    background: linear-gradient(
+      130deg,
+      var(--paper),
+      color-mix(in srgb, var(--accent) 23%, var(--paper))
+    );
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .dark .mode small,
+  .dark .corner {
+    color: var(--muted);
+  }
+  .panel,
+  .sheet,
+  .mode,
+  .hero {
+    border-radius: 24px;
+    box-shadow:
+      0 5px 18px #16397508,
+      0 1px 3px #16397504;
+  }
+  .mode,
+  .hero {
+    overflow: hidden;
+  }
+  .mode {
+    border-radius: 22px;
+  }
+  .mode .corner {
+    padding: 4px;
+    background: #ffffff91;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+  }
+  .dark .corner {
+    background: var(--paper);
+  }
+  .mode:before {
+    content: "";
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    position: absolute;
+    top: -33px;
+    left: -24px;
+    background: radial-gradient(#ffffff73, transparent 69%);
+    pointer-events: none;
+  }
+  .hero {
+    box-shadow: 0 10px 22px #2563eb1e;
+    border-radius: 27px;
+  }
+  .hero .btn {
+    border-radius: 16px;
+  }
+  .hero .btn:hover {
+    background: #f3f8ff;
+    color: #1749be;
+  }
+  nav a,
+  .btn,
+  button,
+  .picker,
+  input,
+  .actions a,
+  .search {
+    border-radius: 15px;
+  }
+  header button:last-child {
+    border-radius: 50%;
+    box-shadow: 0 3px 10px #16397509;
+  }
+  .btn,
+  .actions a,
+  button,
+  .picker,
+  .search,
+  input {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  button[aria-pressed="true"] {
+    border-color: var(--edge);
+    color: var(--blue);
+  }
+  button[aria-pressed="true"] svg.lucide-bookmark {
+    fill: currentColor;
+  }
+  .primary,
+  .reveal {
+    box-shadow: 0 4px 10px #2563eb20;
+  }
+  .primary:hover {
+    filter: brightness(1.08);
+  }
+  .primary:focus-visible {
+    outline-offset: 4px;
+  }
+  .panel:not(.list, .stats) {
+    line-height: 1.8;
+  }
+  main > .panel:not(.list, .stats) p,
+  .line {
+    font-size: 17px;
+    line-height: 1.8;
+  }
+  .line {
+    padding: 16px 6px;
+  }
+  .subject .grow {
+    min-width: 0;
+    flex: 1;
+  }
+  .subject .track {
+    flex-shrink: 0;
+  }
+  .subject {
+    padding: 10px 0;
+  }
+  .subject .badge {
+    flex-shrink: 0;
+  }
+  .stats .ring {
+    box-shadow: none;
+  }
+  .subject:hover .badge,
+  .subject:hover > svg {
+    color: var(--blue);
+  }
+  .search:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px var(--soft);
+  }
+  .search input:focus-visible {
+    outline: none;
+  }
+  .filterPanel {
+    padding: 16px 20px;
+  }
+  .filterPanel .picker {
+    flex: 1 1 150px;
+    width: 0;
+    min-width: 140px;
+  }
+  .filterPanel .picker[aria-label="หมวด"] {
+    flex: 1.4 1 235px;
+  }
+  .filterPanel .picker[aria-label="เลือกหัวข้อ"] {
+    flex-basis: 100%;
+  }
+  .filterPanel .row:last-child {
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+    margin-top: 10px;
+    justify-content: space-between;
+  }
+  .filterPanel .row:last-child > b {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .switchModes {
+    margin: 0;
+    max-width: 100%;
+  }
+  .switchModes summary {
+    color: var(--blue);
+    font-weight: 600;
+    min-height: 44px;
+    padding: 9px 0;
+    font-size: 15px;
+  }
+  .switchModes[open] {
+    flex-basis: 100%;
+  }
+  .switchModes .actions {
+    margin: 0;
+  }
+  .filterPanel.boss .row:first-child .picker {
+    flex: 0 1 240px;
+  }
+  .chapters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  }
+  .chapters button {
+    text-align: left;
+    height: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+  .chapters button[aria-pressed="true"]:before {
+    content: "✓";
+    background: var(--blue);
+    color: var(--paper);
+    border-radius: 50%;
+    flex: 0 0 22px;
+    text-align: center;
+  }
+  .toTop {
+    display: flex;
+    margin: 16px auto 24px;
+    border-radius: 22px;
+    color: var(--blue);
+    padding-inline: 20px;
+  }
+  .chapter {
+    font-size: 21px;
+    margin: 25px 0 4px;
+  }
+  .subnote {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  main > section:has(.lesson) {
+    max-width: 900px;
+    margin: auto;
+  }
+  .lesson {
+    margin-bottom: 22px;
+    padding: 24px 28px;
+  }
+  .lesson .question,
+  .sheet .question {
+    background: transparent;
+    align-items: flex-start;
+    line-height: 1.72;
+  }
+  .question strong {
+    font-weight: 660;
+  }
+  .num,
+  .letter,
+  .question > span {
+    display: inline-grid;
+    place-items: center;
+    background: var(--soft);
+    color: var(--blue);
+    border-radius: 12px;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .num {
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+  .question > span {
+    background: var(--bg);
+    color: var(--muted);
+    border-radius: 50%;
+  }
+  .practice {
+    display: grid;
+    gap: 9px;
+    margin: 14px 0 16px;
+  }
+  .practice button,
+  .arena .option {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 13px;
+    font-weight: 480;
+    line-height: 1.7;
+    padding: 11px 16px;
+    min-height: 56px;
+    font-size: 17px;
+    border-radius: 17px;
+    background: var(--dim);
+  }
+  .letter {
+    background: var(--paper);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+  .practice button:hover:not(.right, .missed),
+  .arena .option:not(:disabled):hover {
+    background: var(--soft);
+    border-color: var(--edge);
+  }
+  .practice button.right,
+  .arena .option.good {
+    color: #06634f;
+    background: #ddf9ee;
+    border-color: #83dbc0;
+  }
+  .practice button.missed,
+  .arena .option.bad {
+    color: #92243d;
+    background: #fff0f2;
+    border-color: #fea7b6;
+  }
+  .dark :is(.right, .option.good) {
+    background: #113e39;
+    color: #abf7da;
+    border-color: #267667;
+  }
+  .dark :is(.missed, .option.bad) {
+    background: #482238;
+    color: #ffd8e2;
+    border-color: #9e435f;
+  }
+  .right .letter,
+  .good .letter {
+    background: #078065;
+    color: white;
+    border-color: transparent;
+  }
+  .missed .letter,
+  .bad .letter {
+    background: #c73a54;
+    color: white;
+    border-color: transparent;
+  }
+  .right svg {
+    margin-left: auto;
+  }
+  .lesson .blue {
+    border-radius: 17px 17px 0 0;
+    padding: 15px 18px 4px;
+    font-size: 17px;
+  }
+  .lesson .blue + p {
+    margin: 0 0 14px !important;
+    background: var(--soft);
+    padding: 4px 18px 14px;
+    border-radius: 0 0 17px 17px;
+    line-height: 1.75;
+  }
+  .controls {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    margin-top: 14px;
+  }
+  .controls :is(button, a) {
+    font-size: 15px;
+    padding: 8px 12px;
+  }
+  .controls .reveal {
+    background: var(--soft);
+    color: var(--blue);
+    border-color: transparent;
+    font-weight: 650;
+    box-shadow: none;
+  }
+  .controls .moreTools {
+    margin-left: auto;
+  }
+  .moreBox {
+    display: flex;
+    flex-wrap: wrap;
+    flex-basis: 100%;
+    align-items: center;
+    gap: 8px;
+  }
+  .moreBox .actions {
+    margin: 0;
+  }
+  .sheet {
+    margin: 12px 0;
+    border: 1px solid var(--line);
+    padding: 19px 22px;
+    line-height: 1.78;
+  }
+  .sheet .controls {
+    padding-top: 10px;
+  }
+  .sheet .question {
+    font-size: 17px;
+  }
+  .sheet .blue {
+    border-radius: 15px;
+    background: var(--soft);
+    padding: 12px 16px;
+  }
+  .sheet p {
+    color: var(--muted);
+  }
+  .tablehead {
+    border-radius: 17px;
+    padding: 12px 22px;
+  }
+
+  .arena .monster {
+    width: 118px;
+    margin: 8px auto;
+    filter: drop-shadow(0 8px 10px #7541de20);
+  }
+  .arena h2 {
+    margin: 12px auto 16px;
+    line-height: 1.65;
+  }
+  .arena > small {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .arena .row:first-child b {
+    padding: 7px 11px;
+    border-radius: 14px;
+    background: var(--soft);
+    font-size: 15px;
+  }
+  .arena .row:first-child b:nth-child(2) {
+    color: #e44364;
+  }
+  .arena .row:first-child b:nth-child(4) {
+    color: var(--blue);
+  }
+  .arena [role="status"] {
+    background: var(--soft);
+    border-radius: 18px;
+    padding: 17px;
+    scroll-margin-bottom: 100px;
+    margin-top: 13px;
+  }
+  .arena progress {
+    height: 11px;
+  }
+  .panel progress::-webkit-progress-value {
+    border-radius: 30px;
+  }
+  .panel > form input {
+    min-width: 0;
+    flex: 1;
+  }
+  .panel .line.whitespace-pre-wrap {
+    margin: 14px 0;
+    border: 0;
+    border-radius: 19px;
+    background: var(--bg);
+    padding: 18px;
+  }
+  .panel .line.whitespace-pre-wrap:nth-child(even) {
+    background: var(--soft);
+  }
+  .panel .line.whitespace-pre-wrap b {
+    color: var(--blue);
+  }
+  .panel > details summary {
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .panel:has(.picker[aria-label="เสียง"]) h2,
+  .panel:has(.picker[aria-label="เสียง"]) p {
+    padding: 17px;
+    border-radius: 17px;
+    background: var(--bg);
+    line-height: 1.8;
+  }
+  .panel:has(.picker[aria-label="เสียง"]) .blue {
+    background: var(--soft);
+    box-shadow: inset 4px 0 var(--blue);
+  }
+  @media (max-width: 1120px) {
+    .chapters {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 960px) {
+    .mobile {
+      border-radius: 23px 23px 0 0;
+      box-shadow: 0 -5px 25px #1733560b;
+      padding-inline: 5px;
+    }
+    .mobile a,
+    .mobile button {
+      border-radius: 16px;
+      font-size: 12px;
+    }
+    aside.visible {
+      border-radius: 0 24px 24px 0;
+    }
+
+    main {
+      padding-bottom: 145px;
+    }
+  }
+  @media (max-width: 740px) {
+    .sheet .blue {
+      display: block;
+      margin-top: 10px;
+    }
+    .chapter {
+      font-size: 19px;
+    }
+    .sheet .controls {
+      margin-top: 13px;
+    }
+    .arena .levels {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .filterPanel .row:first-child {
+      gap: 8px;
+    }
+    .filterPanel .picker[aria-label="หมวด"] {
+      flex-basis: 100%;
+    }
+    .filterPanel .search {
+      order: -1;
+      flex-basis: 100%;
+    }
+    .filterPanel .search input {
+      font-size: 16px;
+    }
+    .arena .monster {
+      width: 92px;
+    }
+    .panel.arena h2 {
+      font-size: 18px;
+    }
+    .arena .row:first-child b {
+      font-size: 14px;
+      padding: 6px 9px;
+    }
+    .filterPanel .picker {
+      min-width: 120px;
+    }
+    .btn,
+    button,
+    .picker {
+      font-size: 15px;
+    }
+    .question,
+    .sheet .question {
+      font-size: 17px;
+    }
+    .practice button,
+    .arena .option {
+      font-size: 16px;
+      gap: 9px;
+      padding: 10px 11px;
+    }
+    .practice .letter,
+    .arena .letter {
+      width: 29px;
+      height: 29px;
+      font-size: 15px;
+    }
+    .controls :is(button, a) {
+      padding: 7px 9px;
+      font-size: 14px;
+    }
+    .controls {
+      gap: 6px;
+    }
+    .controls svg.lucide {
+      height: 18px;
+      width: 18px;
+    }
+    .lesson .controls button[aria-label] {
+      padding: 5px;
+    }
+    .lesson .controls {
+      display: grid;
+      grid-template-columns: 1fr 44px 1.3fr 1fr 44px;
+    }
+    .lesson .controls .moreBox {
+      grid-column: 1/-1;
+    }
+    .lesson .controls .moreTools {
+      margin: 0;
+    }
+    .lesson .controls > button {
+      padding: 6px 3px;
+      gap: 3px;
+    }
+    .lesson .controls > button:nth-child(3) svg {
+      display: none;
+    }
+    .row.tools button {
+      padding: 7px 10px;
+      font-size: 14px;
+    }
+    .subject strong {
+      font-size: 15px;
+    }
+    .subject .track {
+      width: 22%;
+    }
+    .subject .track small {
+      font-size: 12px;
+    }
+    .chapters {
+      grid-template-columns: 1fr;
+    }
+    .chapters button {
+      justify-content: flex-start;
+    }
+    .chapters button:last-child {
+      justify-content: center;
+    }
+    .hero .btn {
+      font-size: 14px;
+    }
+    .filterPanel.boss .row:first-child .picker {
+      flex: 1;
+    }
+    .mode .corner {
+      right: 12px;
+      top: 12px;
+    }
+    .mobile a,
+    .mobile button {
+      font-size: 11.5px;
+    }
+  }
+  @media (max-width: 400px) {
+    main {
+      padding-inline: 12px;
+    }
+    .lesson .controls {
+      gap: 4px;
+    }
+    .lesson .controls > button {
+      font-size: 13px;
+    }
+    header strong {
+      font-size: 19px;
+    }
+    header .status {
+      font-size: 12px;
+      gap: 4px;
+    }
+    .mode {
+      padding: 13px;
+    }
+    .subject .grow strong {
+      font-size: 14px;
+    }
+    .row.tools button {
+      padding-inline: 8px;
+    }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(11px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.94);
+      opacity: 0.5;
+    }
+    65% {
+      transform: scale(1.018);
+    }
+    100% {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px) rotate(-2deg);
+    }
+  }
+  @keyframes slide {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes hit {
+    25% {
+      transform: translateX(-6px) rotate(-4deg);
+    }
+    65% {
+      transform: translateX(5px) rotate(3deg);
+    }
+  }
+  @keyframes dodge {
+    45% {
+      transform: translateY(-12px) scale(1.06);
+    }
+  }
+  @keyframes shine {
+    from {
+      transform: translateX(-160%) skewX(-20deg);
+    }
+    to {
+      transform: translateX(320%) skewX(-20deg);
+    }
+  }
+  .shell,
+  aside,
+  .panel,
+  button,
+  a,
+  .picker,
+  progress::-webkit-progress-value {
+    transition:
+      background-color 0.22s,
+      color 0.18s,
+      border-color 0.18s,
+      box-shadow 0.22s,
+      transform 0.2s ease,
+      width 0.35s ease;
+  }
+  .hero,
+  main > .panel,
+  main > .row.tools,
+  .columns,
+  .arena h2,
+  .moreBox,
+  .switchModes[open] .actions,
+  .line.whitespace-pre-wrap,
+  .lesson .blue,
+  .lesson .blue + p,
+  .sheet .blue,
+  .sheet p {
+    animation: reveal 0.32s ease-out backwards;
+  }
+  .mode {
+    animation: reveal 0.42s ease backwards;
+    transition:
+      transform 0.22s,
+      box-shadow 0.22s;
+  }
+  .mode:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .mode:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  .mode:nth-child(4) {
+    animation-delay: 0.15s;
+  }
+  .mode > svg:first-child,
+  .arena .monster {
+    animation: float 3.5s ease-in-out infinite;
+  }
+  .m1 > svg:first-child {
+    animation-delay: -1s;
+  }
+  .m2 > svg:first-child {
+    animation-delay: -2s;
+  }
+  .m3 > svg:first-child {
+    animation-delay: -3s;
+  }
+  .mode:hover {
+    box-shadow: 0 11px 22px #24467717;
+  }
+  .hero .btn,
+  .primary {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .btn:hover:before,
+  .primary:hover:before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 45%;
+    background: #ffffff43;
+    animation: shine 0.65s both;
+  }
+  .corner,
+  .subject > svg,
+  .btn svg,
+  .badge,
+  .letter {
+    transition: transform 0.23s;
+  }
+  .mode:hover .corner,
+  .subject:hover > svg,
+  .hero .btn:hover svg {
+    transform: translateX(4px);
+  }
+  .subject:hover .badge {
+    transform: rotate(-7deg) scale(1.06);
+  }
+  button:active:not(:disabled),
+  .btn:active,
+  .mode:active,
+  nav a:active {
+    transform: scale(0.97);
+  }
+  .arena [role="status"],
+  .practice .right .letter,
+  .option.good .letter,
+  button[aria-pressed="true"] .lucide-bookmark {
+    animation: pop 0.32s ease-out;
+  }
+  .hit,
+  .missed .letter {
+    animation: hit 0.32s ease-out;
+  }
+  .dodge {
+    animation: dodge 0.42s ease;
+  }
+  aside.visible {
+    animation: slide 0.23s ease-out;
+  }
+}
+@media print {
+  .toTop,
+  .question svg {
+    display: none;
+  }
+  .num {
+    font-style: normal;
+    margin-right: 7px;
+  }
+  .practice button {
+    display: flex;
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 0;
+    padding: 1px 0;
+    border: none;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+  .practice button span {
+    display: inline;
+  }
+  .practice button svg {
+    display: none;
+  }
+  .practice .letter:after {
+    content: ".";
+  }
+}

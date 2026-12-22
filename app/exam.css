@@ -1,0 +1,219 @@
+.examBanner,
+.examBar,
+.examBar span,
+.examChoice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.examBanner {
+  padding: 14px 21px;
+  background: linear-gradient(110deg, var(--soft), var(--paper));
+  border: 1px solid var(--edge);
+  border-radius: 21px;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+.examBanner strong {
+  font-size: 18px;
+}
+.examBanner svg:first-child,
+.examIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #2563eb;
+  color: white;
+  padding: 10px;
+  box-shadow: 0 5px 12px #2563eb26;
+}
+.examBanner svg:last-child {
+  margin-left: auto;
+}
+.examBanner:hover {
+  border-color: var(--blue);
+}
+.panel.exam {
+  max-width: 810px;
+  margin: auto;
+  padding: 26px;
+}
+.exam.intro {
+  text-align: center;
+}
+.examIcon {
+  margin: 15px auto;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 25px;
+}
+.examIcon svg.lucide {
+  width: 46px;
+  height: 46px;
+}
+.exam.intro small {
+  margin: 14px auto;
+}
+.examBar span {
+  margin-left: auto;
+  color: var(--blue);
+  background: var(--soft);
+  border-radius: 15px;
+  padding: 7px 14px;
+  gap: 6px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.examBar span.urgent {
+  color: #bd2840;
+  background: #ffe5e9;
+}
+.examBar button {
+  padding: 6px 10px;
+}
+.exam progress {
+  margin: 15px auto 20px;
+  height: 9px;
+}
+.examCard h2 {
+  margin: 6px 0 16px;
+  line-height: 1.6;
+}
+.examChoice {
+  font-size: 17px;
+  line-height: 1.65;
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+  background: var(--dim);
+  min-height: 58px;
+  margin-top: 9px;
+  padding: 11px 16px;
+  font-weight: 500;
+}
+.examChoice svg {
+  margin-left: auto;
+}
+.examChoice:disabled {
+  opacity: 0.75;
+}
+.examChoice:hover:not(:disabled) {
+  background: var(--soft);
+}
+.exam .yes,
+.exam .no {
+  background: #d8faec;
+  color: #06594b;
+  border-color: #56d7ad;
+  opacity: 1;
+}
+.exam .no {
+  background: #ffebee;
+  color: #97223a;
+  border-color: #fb9da8;
+}
+.examFeedback {
+  padding: 14px 17px;
+  border-radius: 18px;
+  position: sticky;
+  bottom: 12px;
+  overflow: hidden;
+  margin-top: 16px;
+  box-shadow: 0 6px 20px #14325817;
+}
+.examFeedback:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: currentColor;
+  transform-origin: left;
+  animation: revealTime 2s linear forwards;
+}
+.breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+.breakdown div {
+  background: var(--soft);
+  border-radius: 18px;
+  padding: 12px 3px;
+}
+.breakdown b {
+  display: block;
+  color: var(--blue);
+  font-size: 25px;
+}
+.exam .line {
+  text-align: left;
+}
+@keyframes revealTime {
+  to {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .examCard,
+  .examIcon {
+    animation: pop 0.28s ease-out;
+  }
+  .examFeedback {
+    animation: reveal 0.18s ease-out;
+  }
+  .examBanner:hover {
+    transform: translateY(-2px);
+  }
+  .examBar .urgent {
+    animation: pop 0.4s ease infinite alternate;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .examFeedback:after {
+    animation: none;
+  }
+}
+@media (max-width: 960px) {
+  .examFeedback {
+    bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 600px) {
+  .panel.exam {
+    padding: 14px;
+  }
+  .examBar {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .examBar span {
+    padding: 6px 8px;
+  }
+  .examChoice {
+    font-size: 16px;
+    padding: 10px;
+    gap: 8px;
+  }
+  .examChoice .letter {
+    width: 28px;
+    height: 28px;
+  }
+  .examBanner {
+    padding: 12px;
+    gap: 9px;
+  }
+  .examBanner small,
+  .breakdown div {
+    font-size: 13px;
+  }
+  .exam.intro button {
+    margin-top: 6px;
+  }
+  .examFeedback {
+    font-size: 14px;
+    padding: 12px;
+  }
+}

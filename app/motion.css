@@ -1,0 +1,158 @@
+.smoothMeter {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 100px;
+  height: 8px;
+  width: 100%;
+  margin-top: 7px;
+  background: var(--line);
+  box-shadow: inset 0 1px 2px #14386d0a;
+}
+.meterFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #235ee7, #4896ff);
+  transform: translateX(var(--offset));
+}
+.arena .smoothMeter {
+  height: 11px;
+}
+.countdown {
+  height: 10px;
+  margin: 16px 0 20px;
+}
+.countdown .meterFill {
+  background: #3379f5;
+}
+.countdown[aria-valuenow="0"] .meterFill {
+  visibility: hidden;
+}
+.examBar span {
+  font-variant-numeric: tabular-nums;
+  min-width: 88px;
+  justify-content: center;
+}
+.boot {
+  height: 100dvh;
+  display: grid;
+  place-content: center;
+  color: #2563eb;
+  text-align: center;
+  font-weight: 700;
+}
+.boot:after {
+  content: "";
+  display: block;
+  width: 160px;
+  height: 6px;
+  margin-top: 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #e3efff 10%, #347aff 48%, #e3efff 85%);
+  background-size: 240% 100%;
+}
+@property --learned {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+.stats .ring {
+  background: conic-gradient(#2563eb var(--learned), var(--line) 0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes examFlow {
+    from {
+      transform: translateX(0);
+      background-color: #347aff;
+    }
+    70% {
+      background-color: #347aff;
+    }
+    83% {
+      background-color: #f1a832;
+    }
+    90% {
+      background-color: #f05265;
+    }
+    to {
+      transform: translateX(-100%);
+      background-color: #e53b54;
+    }
+  }
+  @keyframes barIn {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes ringIn {
+    from {
+      --learned: 0%;
+    }
+  }
+  @keyframes loadingSweep {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+  }
+  @keyframes slowPulse {
+    50% {
+      opacity: 0.76;
+    }
+  }
+  .boot:after {
+    animation: loadingSweep 1.2s ease-in-out infinite;
+  }
+  .smoothMeter:not(.countdown) .meterFill {
+    animation: barIn 0.62s cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
+    transition: transform 0.48s cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+  .countdown .meterFill {
+    animation: examFlow var(--duration) linear both;
+    will-change: transform;
+  }
+  .stats .ring {
+    animation: ringIn 0.85s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+  .examBar span {
+    transition:
+      color 0.32s,
+      background-color 0.32s;
+  }
+  .examBar span.urgent {
+    animation: slowPulse 1.15s ease-in-out infinite;
+  }
+  .activeExam .examCard {
+    animation: fadeUp 0.25s cubic-bezier(0.22, 0.75, 0.25, 1);
+  }
+  .examChoice,
+  .examBar button,
+  .compose button {
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s,
+      opacity 0.22s,
+      transform 0.16s;
+  }
+  .examFeedback:after {
+    border-radius: 6px;
+  }
+  .chatFeed {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .countdown .meterFill {
+    transition: none;
+  }
+}
