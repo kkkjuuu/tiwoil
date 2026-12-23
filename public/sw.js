@@ -1,9 +1,11 @@
 const pages = [
   "/",
-  "/study","/exam",
+  "/study",
+  "/exam",
   "/progress",
   "/boss",
   "/listen",
+  "/review",
   "/tutor",
   "/cheat-sheet",
 ];
