@@ -4,6 +4,7 @@ import "./polish.css";
 import "./chat.css";
 import "./exam.css";
 import "./motion.css";
+import "./review.css";
 export const metadata = {
   title: "TiwOil • เพื่อนอ่านสอบ",
   description: "ทบทวนบทเรียน ฝึกสู้บอส และติดตามผลการเรียน",
