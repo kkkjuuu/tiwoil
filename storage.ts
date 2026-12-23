@@ -54,9 +54,16 @@ export const schema = z
     wrong: ids,
     last: id.nullable(),
     history: z.array(round),
+    review: id.nullable().optional(),
     position: id.nullable(),
     playlist: ids,
-    rate: z.number().refine((n) => [0.75, 1, 1.25, 1.5, 2].includes(n)),
+    aiRate: z
+      .number()
+      .refine((n) => [0.75, 0.85, 0.9, 1, 1.1, 1.25, 1.5, 2].includes(n))
+      .optional(),
+    rate: z
+      .number()
+      .refine((n) => [0.75, 0.85, 0.9, 1, 1.1, 1.25, 1.5, 2].includes(n)),
     delay: z.number().refine((n) => [0, 2, 5, 10].includes(n)),
     voice: z.string().max(500),
     level: z.number().int().min(0).max(2),

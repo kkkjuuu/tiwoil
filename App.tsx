@@ -1,5 +1,6 @@
 "use client";
 import { SlidersHorizontal, ChevronDown } from "lucide-react";
+import Review from "./Review";
 import Exam from "./Exam";
 import Picker from "./Picker";
 import { useState, useEffect, useRef } from "react";
@@ -113,7 +114,7 @@ export default function App({ page }: { page: string }) {
         <nav>
           {[0, 1].map(nav)}
           <small>โหมดการเรียน</small>
-          {[7, 2, 3, 4, 5].map(nav)}
+          {[8, 7, 2, 3, 4, 5].map(nav)}
           <hr />
           {nav(6)}
         </nav>
@@ -477,6 +478,8 @@ function Workspace({
             ดูทุกหัวข้อ
           </a>
         </div>
+      ) : page === "review" ? (
+        <Review key={ids.join()} {...props} />
       ) : page === "exam" ? (
         <Exam {...props} play={play} />
       ) : boss ? (

@@ -1,4 +1,5 @@
 import {
+  Layers,
   Timer,
   Swords,
   Bot,
@@ -19,6 +20,7 @@ export const names = [
   "ชีทสรุป",
   "ความคืบหน้า",
   "สอบจับเวลา",
+  "อ่านก่อนสอบ",
 ];
 export const icons = [
   LayoutDashboard,
@@ -29,6 +31,7 @@ export const icons = [
   NotepadText,
   ChartNoAxesColumn,
   Timer,
+  Layers,
 ];
 export function Actions({
   ids,
@@ -41,13 +44,13 @@ export function Actions({
 }) {
   return (
     <div className="row actions">
-      {[7, 2, 3, 4, 5].map((i) => {
+      {[8, 7, 2, 3, 4, 5].map((i) => {
         const Icon = icons[i];
         return (
           routes[i] !== skip && (
             <a key={i} href={link(routes[i], ids, String(round?.time || ""))}>
               <Icon />
-              {round && i !== 7
+              {round && i < 7
                 ? ["", "", "ฝึกข้อที่พลาด", "ถาม AI", "ฟังชุดนี้", "เปิดชีทชุดนี้"][i]
                 : names[i]}
             </a>

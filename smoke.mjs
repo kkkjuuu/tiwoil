@@ -23,7 +23,7 @@ try {
     for (const url of [
       "/",
       "/study?ids=s8-3",
-      "/listen",
+      "/listen","/review",
       "/cheat-sheet",
       "/tutor",
       "/progress",
@@ -39,7 +39,7 @@ try {
         "overflow " + url,
       );
       if (url.includes("study")) await see("Widgets");
-      if (url === "/listen") await see("ไม่พบเสียงไทย");
+      if (url === "/listen") await see("AI · เสียงหญิง");
     }
     await go("/boss?ids=s8-3");
     await click("เริ่มสู้บอส");

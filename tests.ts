@@ -118,3 +118,16 @@ test("provider rate limit and quota are separate", async () => {
     if (data.reason === "rate") assert.equal(data.seconds, 12);
   }
 });
+import { readFileSync } from "node:fs";
+test("all review cards have summaries and four MP3 clips", () => {
+  for (const c of cards) {
+    assert.ok(c.prompt && c.note);
+    for (const gender of ["m", "f"])
+      for (const kind of ["prompt", "note"]) {
+        const buf = readFileSync(
+          "public/audio/" + gender + "/" + c.id + "-" + kind + ".mp3",
+        );
+        assert.ok(buf.length > 3000);
+      }
+  }
+});

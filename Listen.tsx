@@ -2,6 +2,7 @@ import Meter from "./Meter";
 import Picker from "./Picker";
 import { useEffect, useState, useRef } from "react";
 import {
+  Headphones,
   SkipBack,
   SkipForward,
   Shuffle,
@@ -24,6 +25,8 @@ export default function Listen({ ids, data: d, save }: Props) {
     [state, set] = useState("stop"),
     [part, mark] = useState(""),
     [error, warn] = useState("");
+  const aiSpeed = useRef(d.aiRate ?? 1);
+  const player = useRef<HTMLAudioElement | null>(null);
   const token = useRef(0),
     timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined),
     remaining = useRef(0),
@@ -32,16 +35,25 @@ export default function Listen({ ids, data: d, save }: Props) {
     utter = useRef<SpeechSynthesisUtterance | null>(null),
     resumeFn = useRef(() => {});
   const c = by(order[index]),
-    voice = voices.find((v) => v.voiceURI === d.voice) || voices[0];
+    voice = voices.find((v) => v.voiceURI === d.voice),
+    ai = voice ? null : d.voice === "ai-m" ? "m" : "f";
   function cancel() {
     token.current++;
+    if (player.current) {
+      const audio = player.current;
+      audio.onended = null;
+      audio.onerror = null;
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+    }
     clearTimeout(timer.current);
     utter.current = null;
     window.speechSynthesis?.cancel();
   }
   useEffect(() => {
     const synth = window.speechSynthesis;
-    if (!synth) return;
+
     function load() {
       list(
         synth
@@ -49,11 +61,11 @@ export default function Listen({ ids, data: d, save }: Props) {
           .filter((v) => /^th(-TH)?$/i.test(v.lang.replace("_", "-"))),
       );
     }
-    load();
-    synth.addEventListener("voiceschanged", load);
+    if (synth) load();
+    synth?.addEventListener("voiceschanged", load);
     window.addEventListener("pagehide", cancel);
     return () => {
-      synth.removeEventListener("voiceschanged", load);
+      synth?.removeEventListener("voiceschanged", load);
       window.removeEventListener("pagehide", cancel);
       cancel();
     };
@@ -68,25 +80,14 @@ export default function Listen({ ids, data: d, save }: Props) {
     warn("");
     move(i);
     save({ position: a[i], playlist: a });
-    if (!play || !voice) return;
+    if (!play) return;
     const n = token.current;
     set("play");
     function speak(answer: boolean) {
       if (n !== token.current) return;
       const item = by(a[i]);
       mark(answer ? "a" : "q");
-      const u = new SpeechSynthesisUtterance(answer ? item.a : item.q);
-      utter.current = u;
-      u.lang = "th-TH";
-      u.voice = voice;
-      u.rate = d.rate;
-      u.onerror = () => {
-        if (token.current === n) {
-          stop();
-          warn("เล่นเสียงไม่ได้ ลองเปลี่ยนเสียงหรืออ่านข้อความแทน");
-        }
-      };
-      u.onend = () => {
+      const ended = () => {
         if (token.current !== n) return;
         if (answer) {
           if (i + 1 < a.length) go(i + 1, true, a);
@@ -97,9 +98,49 @@ export default function Listen({ ids, data: d, save }: Props) {
           wait(d.delay * 1000, n);
         } else speak(true);
       };
+
+      if (ai) {
+        const audio = (player.current ??= new Audio());
+        const failed = () => {
+          if (n === token.current) {
+            stop();
+            warn("โหลดเสียง AI ไม่ได้ ลองเชื่อมต่ออินเทอร์เน็ตหรือเปลี่ยนเสียง");
+          }
+        };
+        audio.onended = ended;
+        audio.onerror = failed;
+        audio.src =
+          "/audio/" +
+          ai +
+          "/" +
+          item.id +
+          "-" +
+          (answer ? "note" : "prompt") +
+          ".mp3?v=clear2";
+        audio.preservesPitch = true;
+        audio.playbackRate = aiSpeed.current;
+        audio.play().catch(failed);
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(answer ? item.a : item.q);
+      utter.current = u;
+      u.lang = "th-TH";
+      u.voice = voice ?? null;
+      u.rate = d.rate;
+      u.onerror = () => {
+        if (token.current === n) {
+          stop();
+          warn("เล่นเสียงไม่ได้ ลองเปลี่ยนเสียงหรืออ่านข้อความแทน");
+        }
+      };
+      u.onend = ended;
       window.speechSynthesis.speak(u);
     }
     resumeFn.current = () => speak(true);
+    if (ai) {
+      speak(false);
+      return;
+    }
     timer.current = setTimeout(() => {
       if (token.current === n) {
         window.speechSynthesis.resume();
@@ -117,35 +158,63 @@ export default function Listen({ ids, data: d, save }: Props) {
     if (state === "pause") {
       set("play");
       if (part === "wait") wait(remaining.current, token.current);
-      else window.speechSynthesis.resume();
+      else if (ai) {
+        const n = token.current;
+        player.current?.play().catch(() => {
+          if (n === token.current) stop();
+        });
+      } else window.speechSynthesis.resume();
     } else {
       set("pause");
       if (part === "wait") {
         clearTimeout(timer.current);
         remaining.current = Math.max(0, end.current - Date.now());
-      } else window.speechSynthesis.pause();
+      } else if (ai) player.current?.pause();
+      else window.speechSynthesis.pause();
     }
   }
   return (
-    <div className="panel">
-      {!voice && (
-        <p role="status">
-          โหมดอ่านข้อความ · ไม่พบเสียงไทย ให้ติดตั้งเสียงภาษาไทยในระบบอ่านข้อความของอุปกรณ์
-          แล้วเปิดหน้านี้ใหม่
-        </p>
-      )}
-      {error}
+    <div className="panel listening">
+      <div className="readingTop">
+        <div>
+          <small>
+            {ai ? "เสียง AI ภาษาไทย · อ่านชัด" : "เสียงจากอุปกรณ์ · ข้อสอบต้นฉบับ"}
+          </small>
+          <strong>
+            {ai ? (ai === "m" ? "เสียงชาย" : "เสียงหญิง") : voice?.name}
+          </strong>
+        </div>
+        <div
+          className={
+            "waveBox " + (state === "play" && part !== "wait" ? "speaking" : "")
+          }
+        >
+          <Headphones />
+          {Array.from({ length: 12 }, (_, i) => (
+            <i
+              key={i}
+              style={{
+                animationDelay: -i * 0.13 + "s",
+                height: [10, 16, 27, 18, 33, 22, 12][i % 7],
+              }}
+            />
+          ))}
+        </div>
+      </div>
+      {error && <p role="alert">{error}</p>}
       <div className="row">
         <Picker
           aria-label="เสียง"
-          disabled={!voice}
-          value={voice?.voiceURI || ""}
+
+          value={voice?.voiceURI || "ai-" + ai}
           onChange={(e) => {
             stop();
+            warn("");
             save({ voice: e.target.value });
           }}
         >
-          {!voice && <option>ไม่มีเสียงไทย</option>}
+          <option value="ai-f">AI · เสียงหญิง</option>
+          <option value="ai-m">AI · เสียงชาย</option>
           {voices.map((v) => (
             <option key={v.voiceURI} value={v.voiceURI}>
               {v.name}
@@ -168,26 +237,44 @@ export default function Listen({ ids, data: d, save }: Props) {
         </Picker>
         <Picker
           aria-label="ความเร็ว"
-          value={d.rate}
+          value={ai ? (d.aiRate ?? 1) : d.rate}
           onChange={(e) => {
-            stop();
-            save({ rate: +e.target.value });
+            const rate = +e.target.value;
+            if (ai) {
+              aiSpeed.current = rate;
+              if (player.current) player.current.playbackRate = rate;
+              save({ aiRate: rate });
+            } else {
+              stop();
+              save({ rate });
+            }
           }}
         >
-          {[0.75, 1, 1.25, 1.5, 2].map((n) => (
+          {[0.75, 0.85, 0.9, 1, 1.1, 1.25, 1.5, 2].map((n) => (
             <option key={n} value={n}>
               {n}x
             </option>
           ))}
         </Picker>
       </div>
-      {index + 1} / {order.length} ข้อ
+      <div className="readCount">
+        <span>{c.title}</span>
+        <b>
+          {index + 1} / {order.length} ข้อ
+        </b>
+      </div>
       <Meter value={index + 1} max={order.length} label="ความคืบหน้าการฟัง" />
-      <h2 className={part === "q" ? "blue" : ""}>{c.q}</h2>
+      <h2 className={part === "q" ? "blue" : ""}>{ai ? c.prompt : c.q}</h2>
       <p className={part === "a" ? "blue" : ""}>
-        {part === "wait" ? "ลองนึกคำตอบ…" : c.a}
+        {part === "wait"
+          ? "ลองนึกคำตอบ…"
+          : part === "q" && d.delay
+            ? "ฟังคำถามแล้วลองตอบในใจ"
+            : ai
+              ? c.note
+              : c.a}
       </p>
-      <div className="row">
+      <div className="row playback">
         <button
           aria-label="ก่อนหน้า"
           disabled={!index}
@@ -196,7 +283,7 @@ export default function Listen({ ids, data: d, save }: Props) {
           <SkipBack />
         </button>
         <button
-          disabled={!voice || (state === "play" && !part)}
+          disabled={state === "play" && !part}
           className="primary"
           onClick={() => (state === "stop" ? go(index) : pause())}
         >
@@ -234,6 +321,7 @@ export default function Listen({ ids, data: d, save }: Props) {
           ซ้ำชุด
         </button>
       </div>
+      <small>เลือกเสียง AI เพื่อฟังฉบับสรุป หรือเลือกเสียงของอุปกรณ์เพื่อฟังข้อสอบเดิม</small>
     </div>
   );
 }

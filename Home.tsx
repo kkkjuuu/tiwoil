@@ -1,5 +1,6 @@
 import Meter from "./Meter";
 import {
+  Layers,
   Timer,
   Laptop,
   Smartphone,
@@ -35,14 +36,24 @@ export function Home({ data: d }: Props) {
         </div>
       </div>
       <h2>โหมดการเรียน</h2>
-      <a className="examBanner" href="/exam">
-        <Timer />
-        <div>
-          <strong>สอบจับเวลา</strong>
-          <small>40 วินาทีต่อข้อ · แก้ตัวได้ 1 ครั้ง</small>
-        </div>
-        <ArrowRight />
-      </a>
+      <div className="featurePair">
+        <a className="examBanner reviewLink" href="/review">
+          <Layers />
+          <div>
+            <strong>อ่านก่อนสอบ</strong>
+            <small>อ่านสรุป · ปิดคำตอบฝึกจำ</small>
+          </div>
+          <ArrowRight />
+        </a>
+        <a className="examBanner" href="/exam">
+          <Timer />
+          <div>
+            <strong>สอบจับเวลา</strong>
+            <small>40 วินาทีต่อข้อ · แก้ตัวได้ 1 ครั้ง</small>
+          </div>
+          <ArrowRight />
+        </a>
+      </div>
       <div className="modes">
         {["ท้าทายด้วยข้อสอบ", "ถามได้ทุกข้อสงสัย", "ทบทวนด้วยเสียง", "อ่านเร็วก่อนสอบ"].map(
           (s, i) => (
